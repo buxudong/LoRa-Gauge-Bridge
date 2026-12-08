@@ -1,13 +1,8 @@
-#include "stm32g0xx.h"
-#include "stm32g0xx_ll_adc.h"
-#include "stm32g0xx_ll_bus.h"
-#include "stm32g0xx_ll_gpio.h"
-#include "stm32g0xx_ll_iwdg.h"
-#include "stm32g0xx_ll_usart.h"
+#include "stm32f10x.h"
 #include "node_protocol.h"
 
-#if defined(__ARMCOMPILER_VERSION)
-__asm(".global __use_no_semihosting");
+#if defined(__CC_ARM)
+#pragma import(__use_no_semihosting)
 
 void _sys_exit(int status)
 {
@@ -17,16 +12,14 @@ void _sys_exit(int status)
 }
 #endif
 
-#define E22_M0 LL_GPIO_PIN_6  /* PA6, via R1. */
-#define E22_M1 LL_GPIO_PIN_1  /* PA1, via R2. */
-#define CONFIG_KEY LL_GPIO_PIN_0
-#define STATUS_LED LL_GPIO_PIN_15  /* PC15, LED1, active low. */
-#define DI1 LL_GPIO_PIN_11  /* PA11, P1-8; also J2-5. */
-#define DI2 LL_GPIO_PIN_12  /* PA12, P1-9; also J2-6. */
-#define UART_ERRORS (USART_ISR_PE | USART_ISR_FE | USART_ISR_NE | USART_ISR_ORE)
-#define UART_CLEAR_ERRORS (USART_ICR_PECF | USART_ICR_FECF | USART_ICR_NECF | USART_ICR_ORECF)
-
 enum {
+    E22_M0 = GPIO_Pin_5,  /* PB5. */
+    E22_M1 = GPIO_Pin_4,  /* PB4. */
+    CONFIG_KEY = GPIO_Pin_0,  /* PA0, S3. */
+    STATUS_LED = GPIO_Pin_15,  /* PA15, active low. */
+    DI1 = GPIO_Pin_12,  /* PB12, P1-1. */
+    DI2 = GPIO_Pin_13,  /* PB13, P1-2. */
+    UART_ERRORS = USART_SR_PE | USART_SR_FE | USART_SR_NE | USART_SR_ORE,
     CONFIG_BAUD = 9600,
     MODE_SETTLE_MS = 100,
     COLD_START_MS = 300,
@@ -34,7 +27,7 @@ enum {
     CONFIG_RETRY_MS = 500,
     RADIO_RX_CAPACITY = 32,
     BRIDGE_RX_CAPACITY = 64,
-    BRIDGE_WATCHDOG_MS = 100,
+    WATCHDOG_FEED_MS = 100,
     ADC_AVERAGE_SAMPLES = 4
 };
 
@@ -63,23 +56,37 @@ void SysTick_Handler(void)
     ++milliseconds;
 }
 
+static bool uart_read(USART_TypeDef *uart, uint16_t *byte)
+{
+    const uint16_t status = uart->SR;
+    if ((status & (USART_SR_RXNE | UART_ERRORS)) == 0)
+        return false;
+
+    /* The F103 clears receive errors by reading SR then DR. Do not use IDLE
+       to trigger a DR read during reception. */
+    const uint8_t data = (uint8_t)uart->DR;
+    *byte = (status & UART_ERRORS) ? NODE_RX_INVALID_BYTE : data;
+    return true;
+}
+
+static void uart_discard(USART_TypeDef *uart)
+{
+    (void)uart->SR;
+    (void)uart->DR;
+}
+
 void USART2_IRQHandler(void)
 {
-    const uint32_t status = USART2->ISR;
-    if (status & (USART_ISR_RXNE_RXFNE | UART_ERRORS)) {
-        const bool has_byte = (status & USART_ISR_RXNE_RXFNE) != 0;
-        const uint16_t byte = has_byte ? LL_USART_ReceiveData8(USART2) : NODE_RX_INVALID_BYTE;
+    uint16_t byte;
+    if (uart_read(USART2, &byte)) {
         const uint8_t head = radio_head;
         const uint8_t next = (uint8_t)((head + 1u) % RADIO_RX_CAPACITY);
-        /* G0 uses ICR to clear errors independently of the receive data. */
-        USART2->ICR = status & UART_ERRORS;
         radio_last_ms = milliseconds;
         if (next == radio_tail) {
             radio_overflow = true;
             return;
         }
-        /* ORE can interrupt with RXNE clear. Record loss even in that case. */
-        radio_rx[head].byte = (status & UART_ERRORS) ? NODE_RX_INVALID_BYTE : byte;
+        radio_rx[head].byte = byte;
         radio_rx[head].at_ms = radio_last_ms;
         radio_head = next;
     }
@@ -110,14 +117,13 @@ static RadioRx radio_pop(RadioByte *received)
 static void radio_rx_enable(void)
 {
     /* Discard only during setup, with USART2 interrupts disabled. */
-    LL_USART_RequestRxDataFlush(USART2);
-    USART2->ICR = UART_CLEAR_ERRORS | USART_ICR_IDLECF;
+    uart_discard(USART2);
     radio_tail = radio_head;
     radio_overflow = false;
     NVIC_ClearPendingIRQ(USART2_IRQn);
-    LL_USART_EnableIT_RXNE(USART2);
-    LL_USART_EnableIT_ERROR(USART2);
-    LL_USART_EnableIT_PE(USART2);
+    USART_ITConfig(USART2, USART_IT_RXNE, ENABLE);
+    USART_ITConfig(USART2, USART_IT_ERR, ENABLE);
+    USART_ITConfig(USART2, USART_IT_PE, ENABLE);
     NVIC_EnableIRQ(USART2_IRQn);
 }
 
@@ -131,6 +137,31 @@ static inline void wait_for_event(void)
 #endif
 }
 
+static void wait_for_radio(uint32_t checked_ms)
+{
+#ifndef NODE_USB_TRACE
+    __disable_irq();
+    if (radio_head == radio_tail && !radio_overflow && milliseconds == checked_ms) {
+        /* An IRQ arriving after this check stays pending and wakes WFI. */
+        __DSB();
+        __WFI();
+    }
+    __enable_irq();
+#else
+    (void)checked_ms;
+    wait_for_event();
+#endif
+}
+
+static void watchdog_feed_periodically(uint32_t *last_feed)
+{
+    const uint32_t now = milliseconds;
+    if (now - *last_feed >= WATCHDOG_FEED_MS) {
+        IWDG_ReloadCounter();
+        *last_feed = now;
+    }
+}
+
 static void delay_ms(uint32_t duration)
 {
     const uint32_t start = milliseconds;
@@ -138,53 +169,74 @@ static void delay_ms(uint32_t duration)
         wait_for_event();
 }
 
-static void gpio_uart(GPIO_TypeDef *port, uint32_t tx, uint32_t rx, uint32_t af,
-                      uint32_t rx_pull)
+static void gpio_init(void)
 {
-    LL_GPIO_SetAFPin_0_7(port, tx, af);
-    LL_GPIO_SetAFPin_0_7(port, rx, af);
-    LL_GPIO_SetPinPull(port, rx, rx_pull);
-    LL_GPIO_SetPinMode(port, tx, LL_GPIO_MODE_ALTERNATE);
-    LL_GPIO_SetPinMode(port, rx, LL_GPIO_MODE_ALTERNATE);
+    GPIO_InitTypeDef gpio;
+    RCC_APB2PeriphClockCmd(RCC_APB2Periph_AFIO | RCC_APB2Periph_GPIOA |
+                          RCC_APB2Periph_GPIOB | RCC_APB2Periph_USART1 |
+                          RCC_APB2Periph_ADC1, ENABLE);
+    RCC_APB1PeriphClockCmd(RCC_APB1Periph_USART2, ENABLE);
+    /* Free PB4 and PA15 from JTAG, keeping PA13/PA14 available for SWD. */
+    GPIO_PinRemapConfig(GPIO_Remap_SWJ_JTAGDisable, ENABLE);
+
+    GPIO_ResetBits(GPIOB, E22_M0);
+    GPIO_SetBits(GPIOB, E22_M1);
+    GPIO_SetBits(GPIOA, STATUS_LED);
+    gpio.GPIO_Speed = GPIO_Speed_2MHz;
+    gpio.GPIO_Mode = GPIO_Mode_Out_PP;
+    gpio.GPIO_Pin = E22_M0 | E22_M1;
+    GPIO_Init(GPIOB, &gpio);
+    gpio.GPIO_Pin = STATUS_LED;
+    GPIO_Init(GPIOA, &gpio);
+
+    gpio.GPIO_Mode = GPIO_Mode_AF_PP;
+    gpio.GPIO_Pin = GPIO_Pin_2 | GPIO_Pin_9;  /* E22 TX and CH340 TX. */
+    GPIO_Init(GPIOA, &gpio);
+    gpio.GPIO_Mode = GPIO_Mode_IPU;
+    gpio.GPIO_Pin = CONFIG_KEY | GPIO_Pin_3;  /* Active-low key and E22 RX. */
+    GPIO_Init(GPIOA, &gpio);
+    gpio.GPIO_Mode = GPIO_Mode_IN_FLOATING;
+    gpio.GPIO_Pin = GPIO_Pin_10;  /* CH340 RX. */
+    GPIO_Init(GPIOA, &gpio);
+    gpio.GPIO_Mode = GPIO_Mode_IN_FLOATING;
+    gpio.GPIO_Pin = DI1 | DI2;  /* FT inputs, with external pull-downs. */
+    GPIO_Init(GPIOB, &gpio);
+
+    gpio.GPIO_Mode = GPIO_Mode_AIN;
+    gpio.GPIO_Pin = GPIO_Pin_1 | GPIO_Pin_6;  /* ADC1_IN1 and ADC1_IN6. */
+    GPIO_Init(GPIOA, &gpio);
 }
 
 static void uart_init(USART_TypeDef *uart, uint32_t baud, uint8_t parity)
 {
-    if (uart == USART1) {
-        LL_APB2_GRP1_ForceReset(LL_APB2_GRP1_PERIPH_USART1);
-        LL_APB2_GRP1_ReleaseReset(LL_APB2_GRP1_PERIPH_USART1);
-    } else {
-        LL_APB1_GRP1_ForceReset(LL_APB1_GRP1_PERIPH_USART2);
-        LL_APB1_GRP1_ReleaseReset(LL_APB1_GRP1_PERIPH_USART2);
+    USART_InitTypeDef config;
+    USART_DeInit(uart);
+    USART_StructInit(&config);
+    config.USART_BaudRate = baud;
+    if (parity != 0) {
+        config.USART_WordLength = USART_WordLength_9b;
+        config.USART_Parity = parity == 1 ? USART_Parity_Odd : USART_Parity_Even;
     }
-
-    LL_USART_ConfigCharacter(uart, parity ? LL_USART_DATAWIDTH_9B : LL_USART_DATAWIDTH_8B,
-                            parity == 1 ? LL_USART_PARITY_ODD :
-                            parity == 2 ? LL_USART_PARITY_EVEN : LL_USART_PARITY_NONE,
-                            LL_USART_STOPBITS_1);
-    LL_USART_SetTransferDirection(uart, LL_USART_DIRECTION_TX_RX);
-    LL_USART_SetBaudRate(uart, SystemCoreClock, LL_USART_PRESCALER_DIV1,
-                        LL_USART_OVERSAMPLING_16, baud);
-    LL_USART_Enable(uart);
-    while (!LL_USART_IsActiveFlag_TEACK(uart) || !LL_USART_IsActiveFlag_REACK(uart)) { }
+    USART_Init(uart, &config);
+    USART_Cmd(uart, ENABLE);
 }
 
 static void uart_write(USART_TypeDef *uart, const uint8_t *bytes, size_t length)
 {
     while (length-- != 0) {
-        while (!LL_USART_IsActiveFlag_TXE(uart)) { }
-        LL_USART_TransmitData8(uart, *bytes++);
+        while ((uart->SR & USART_SR_TXE) == 0) { }
+        USART_SendData(uart, *bytes++);
     }
-    while (!LL_USART_IsActiveFlag_TC(uart)) { }
+    while ((uart->SR & USART_SR_TC) == 0) { }
 }
 
 static void console(const char *message)
 {
     while (*message != '\0') {
-        while (!LL_USART_IsActiveFlag_TXE(USART1)) { }
-        LL_USART_TransmitData8(USART1, (uint8_t)*message++);
+        while ((USART1->SR & USART_SR_TXE) == 0) { }
+        USART_SendData(USART1, (uint8_t)*message++);
     }
-    while (!LL_USART_IsActiveFlag_TC(USART1)) { }
+    while ((USART1->SR & USART_SR_TC) == 0) { }
 }
 
 #ifdef NODE_USB_TRACE
@@ -226,7 +278,7 @@ static NodeConfigResult read_radio_settings(NodeRadioConfig *config)
         RadioByte received;
         const RadioRx state = radio_pop(&received);
         if (state == RX_EMPTY) {
-            wait_for_event();
+            wait_for_radio(received.at_ms);
         } else if (received.byte == NODE_RX_INVALID_BYTE) {
             return NODE_CONFIG_BAD_REPLY;
         } else {
@@ -238,22 +290,19 @@ static NodeConfigResult read_radio_settings(NodeRadioConfig *config)
 
 static void bridge_transfer(USART_TypeDef *from, USART_TypeDef *to, BridgeQueue *queue)
 {
-    if (queue->head != queue->tail && LL_USART_IsActiveFlag_TXE(to)) {
-        LL_USART_TransmitData8(to, queue->bytes[queue->tail]);
+    uint16_t byte;
+    if (queue->head != queue->tail && (to->SR & USART_SR_TXE)) {
+        USART_SendData(to, queue->bytes[queue->tail]);
         queue->tail = (uint8_t)((queue->tail + 1u) % BRIDGE_RX_CAPACITY);
     }
 
-    const uint32_t status = from->ISR;
-    if (status & USART_ISR_RXNE_RXFNE) {
-        const uint8_t byte = LL_USART_ReceiveData8(from);
+    if (uart_read(from, &byte) && byte != NODE_RX_INVALID_BYTE) {
         const uint8_t next = (uint8_t)((queue->head + 1u) % BRIDGE_RX_CAPACITY);
-        if (!(status & UART_ERRORS) && next != queue->tail) {
-            queue->bytes[queue->head] = byte;
+        if (next != queue->tail) {
+            queue->bytes[queue->head] = (uint8_t)byte;
             queue->head = next;
         }
     }
-    if (status & UART_ERRORS)
-        from->ICR = status & UART_ERRORS;
 }
 
 static void config_bridge(void)
@@ -262,56 +311,44 @@ static void config_bridge(void)
     BridgeQueue to_pc = {0};
     uint32_t last_feed = milliseconds;
 
-    LL_USART_RequestRxDataFlush(USART1);
-    LL_USART_RequestRxDataFlush(USART2);
-    USART1->ICR = UART_CLEAR_ERRORS;
-    USART2->ICR = UART_CLEAR_ERRORS;
+    uart_discard(USART1);
+    uart_discard(USART2);
 
     /* Both UARTs are 9600 8N1. RF_Setting speaks directly to the E22. */
     while (1) {
         bridge_transfer(USART1, USART2, &to_radio);
         bridge_transfer(USART2, USART1, &to_pc);
-        const uint32_t now = milliseconds;
-        if (now - last_feed >= BRIDGE_WATCHDOG_MS) {
-            LL_IWDG_ReloadCounter(IWDG);
-            last_feed = now;
-        }
+        watchdog_feed_periodically(&last_feed);
     }
 }
 
-static void inputs_init(void)
+static void adc_init(void)
 {
-    LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_4, LL_GPIO_MODE_ANALOG);
-    LL_GPIO_SetPinMode(GPIOB, LL_GPIO_PIN_2, LL_GPIO_MODE_ANALOG);
-    LL_ADC_SetClock(ADC1, LL_ADC_CLOCK_SYNC_PCLK_DIV2);
-    LL_ADC_EnableInternalRegulator(ADC1);
-    delay_ms(2);  /* ADC regulator startup. */
-    LL_ADC_StartCalibration(ADC1);
-    while (LL_ADC_IsCalibrationOnGoing(ADC1)) { }
-    delay_ms(2);  /* More than two ADC clock cycles after calibration. */
-    LL_ADC_SetSamplingTimeCommonChannels(ADC1, LL_ADC_SAMPLINGTIME_COMMON_1,
-                                         LL_ADC_SAMPLINGTIME_160CYCLES_5);
-    LL_ADC_ClearFlag_ADRDY(ADC1);
-    LL_ADC_Enable(ADC1);
-    while (!LL_ADC_IsActiveFlag_ADRDY(ADC1)) { }
+    ADC_InitTypeDef config;
+    RCC_ADCCLKConfig(RCC_PCLK2_Div8);  /* 9 MHz with the example's 72 MHz clock. */
+    ADC_DeInit(ADC1);
+    ADC_StructInit(&config);
+    config.ADC_ExternalTrigConv = ADC_ExternalTrigConv_None;  /* Select SWSTART. */
+    ADC_Init(ADC1, &config);
+    ADC_Cmd(ADC1, ENABLE);
+    delay_ms(2);
+    ADC_ResetCalibration(ADC1);
+    while (ADC_GetResetCalibrationStatus(ADC1) != RESET) { }
+    ADC_StartCalibration(ADC1);
+    while (ADC_GetCalibrationStatus(ADC1) != RESET) { }
 }
 
 static uint16_t adc_convert(void)
 {
-    LL_ADC_REG_StartConversion(ADC1);
-    while (!LL_ADC_IsActiveFlag_EOC(ADC1)) { }
-    const uint16_t value = LL_ADC_REG_ReadConversionData12(ADC1);
-    while (LL_ADC_REG_IsConversionOngoing(ADC1)) { }
-    LL_ADC_ClearFlag_EOS(ADC1);
-    return value;
+    ADC_SoftwareStartConvCmd(ADC1, ENABLE);
+    while (ADC_GetFlagStatus(ADC1, ADC_FLAG_EOC) == RESET) { }
+    return ADC_GetConversionValue(ADC1);
 }
 
-static uint16_t sample_adc(uint32_t channel)
+static uint16_t sample_adc(uint8_t channel)
 {
     uint32_t sum = 0;
-    LL_ADC_ClearFlag_CCRDY(ADC1);
-    LL_ADC_REG_SetSequencerChannels(ADC1, channel);
-    while (!LL_ADC_IsActiveFlag_CCRDY(ADC1)) { }
+    ADC_RegularChannelConfig(ADC1, channel, 1, ADC_SampleTime_239Cycles5);
     (void)adc_convert();
     for (unsigned i = 0; i < ADC_AVERAGE_SAMPLES; ++i)
         sum += adc_convert();
@@ -320,13 +357,14 @@ static uint16_t sample_adc(uint32_t channel)
 
 static void watchdog_start(void)
 {
-    /* Nominally 4 s at 32 kHz LSI. */
-    LL_IWDG_Enable(IWDG);
-    LL_IWDG_EnableWriteAccess(IWDG);
-    LL_IWDG_SetPrescaler(IWDG, LL_IWDG_PRESCALER_64);
-    LL_IWDG_SetReloadCounter(IWDG, 1999);
-    while (!LL_IWDG_IsReady(IWDG)) { }
-    LL_IWDG_ReloadCounter(IWDG);
+    /* Nominally 4 s at 40 kHz LSI, about 2.67 s at 60 kHz. */
+    IWDG_Enable();
+    IWDG_WriteAccessCmd(IWDG_WriteAccess_Enable);
+    IWDG_SetPrescaler(IWDG_Prescaler_64);
+    IWDG_SetReload(2499);
+    while (IWDG_GetFlagStatus(IWDG_FLAG_PVU) != RESET ||
+           IWDG_GetFlagStatus(IWDG_FLAG_RVU) != RESET) { }
+    IWDG_ReloadCounter();
 }
 
 int main(void)
@@ -347,68 +385,53 @@ int main(void)
     if (SysTick_Config(SystemCoreClock / 1000u) != 0)
         while (1) { }
 
-    LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOA | LL_IOP_GRP1_PERIPH_GPIOB |
-                           LL_IOP_GRP1_PERIPH_GPIOC);
-    LL_APB2_GRP1_EnableClock(LL_APB2_GRP1_PERIPH_USART1 | LL_APB2_GRP1_PERIPH_ADC);
-    LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_USART2);
-
-    LL_GPIO_ResetOutputPin(GPIOA, E22_M0);
-    LL_GPIO_SetOutputPin(GPIOA, E22_M1);
-    LL_GPIO_SetPinMode(GPIOA, E22_M0, LL_GPIO_MODE_OUTPUT);
-    LL_GPIO_SetPinMode(GPIOA, E22_M1, LL_GPIO_MODE_OUTPUT);
-    LL_GPIO_SetOutputPin(GPIOC, STATUS_LED);
-    LL_GPIO_SetPinMode(GPIOC, STATUS_LED, LL_GPIO_MODE_OUTPUT);
-    LL_GPIO_SetPinPull(GPIOA, CONFIG_KEY, LL_GPIO_PULL_UP);
-    LL_GPIO_SetPinMode(GPIOA, CONFIG_KEY, LL_GPIO_MODE_INPUT);
-    /* FT_fa inputs with no internal pulls for 5 V operation. */
-    LL_GPIO_SetPinPull(GPIOA, DI1, LL_GPIO_PULL_NO);
-    LL_GPIO_SetPinPull(GPIOA, DI2, LL_GPIO_PULL_NO);
-    LL_GPIO_SetPinMode(GPIOA, DI1, LL_GPIO_MODE_INPUT);
-    LL_GPIO_SetPinMode(GPIOA, DI2, LL_GPIO_MODE_INPUT);
-    /* CH340C uses USB 5 V. Leave both internal pulls off on its PB7 RX input. */
-    gpio_uart(GPIOB, LL_GPIO_PIN_6, LL_GPIO_PIN_7, LL_GPIO_AF_0, LL_GPIO_PULL_NO);
-    gpio_uart(GPIOA, LL_GPIO_PIN_2, LL_GPIO_PIN_3, LL_GPIO_AF_1, LL_GPIO_PULL_UP);
+    gpio_init();
     uart_init(USART1, CONFIG_BAUD, 0);
     uart_init(USART2, CONFIG_BAUD, 0);
     watchdog_start();
 
     delay_ms(20);
-    if (!LL_GPIO_IsInputPinSet(GPIOA, CONFIG_KEY)) {
+    if (GPIO_ReadInputDataBit(GPIOA, CONFIG_KEY) == Bit_RESET) {
         delay_ms(COLD_START_MS - 20);
         config_bridge();
     }
 
     delay_ms(COLD_START_MS - 20);
     radio_rx_enable();
+    IWDG_ReloadCounter();
     while ((result = read_radio_settings(&config)) != NODE_CONFIG_OK) {
+        IWDG_ReloadCounter();
         if (result != last_error)
             console(errors[result]);
         last_error = result;
-        LL_GPIO_ResetOutputPin(GPIOC, STATUS_LED);
+        GPIO_ResetBits(GPIOA, STATUS_LED);
         delay_ms(CONFIG_RETRY_MS / 2);
-        LL_GPIO_SetOutputPin(GPIOC, STATUS_LED);
+        GPIO_SetBits(GPIOA, STATUS_LED);
         delay_ms(CONFIG_RETRY_MS / 2);
-        LL_IWDG_ReloadCounter(IWDG);
+        IWDG_ReloadCounter();
     }
 
-    inputs_init();
+    IWDG_ReloadCounter();
+    adc_init();
     query_gap = node_query_gap_ms(config.baud);
     NVIC_DisableIRQ(USART2_IRQn);
     uart_init(USART2, config.baud, config.parity);
     console("E22 config OK\r\n");
-    LL_GPIO_ResetOutputPin(GPIOA, E22_M0 | E22_M1);
+    GPIO_ResetBits(GPIOB, E22_M0 | E22_M1);
     delay_ms(MODE_SETTLE_MS);  /* AUX is not wired to the MCU. */
     radio_rx_enable();
-    LL_GPIO_ResetOutputPin(GPIOC, STATUS_LED);
+    GPIO_ResetBits(GPIOA, STATUS_LED);
 #ifdef NODE_USB_TRACE
     console("USB trace ON\r\n");
 #endif
+    IWDG_ReloadCounter();
+    uint32_t last_feed = milliseconds;
 
     while (1) {
         RadioByte received;
         const RadioRx state = radio_pop(&received);
         bool ready;
-        LL_IWDG_ReloadCounter(IWDG);
+        watchdog_feed_periodically(&last_feed);
         if (state == RX_OVERFLOW)
             receiver.length = 0;  /* The discarded queue may contain continuations. */
         if (state == RX_EMPTY)
@@ -417,9 +440,9 @@ int main(void)
             ready = node_query_feed(&receiver, received.at_ms, query_gap, received.byte, query);
 
         if (ready) {
-            const uint16_t adc1 = sample_adc(LL_ADC_CHANNEL_4);  /* PA4, J8-4. */
-            const uint16_t adc2 = sample_adc(LL_ADC_CHANNEL_10); /* PB2, J9-2. */
-            const uint32_t digital = LL_GPIO_ReadInputPort(GPIOA);
+            const uint16_t adc1 = sample_adc(ADC_Channel_1);  /* PA1, P2-3. */
+            const uint16_t adc2 = sample_adc(ADC_Channel_6);  /* PA6, J8-4. */
+            const uint16_t digital = GPIO_ReadInputData(GPIOB);
             node_make_reply(&config, query, adc1, adc2,
                             (digital & DI1) != 0, (digital & DI2) != 0, reply);
             uart_write(USART2, reply, sizeof reply);
@@ -427,7 +450,7 @@ int main(void)
             trace_bytes("TX", reply, sizeof reply);
 #endif
         } else if (state == RX_EMPTY)
-            wait_for_event();
+            wait_for_radio(received.at_ms);
 
 #ifdef NODE_USB_TRACE
         if (state == RX_OVERFLOW) {

@@ -44,6 +44,8 @@ typedef struct {
     uint16_t sequence;
     uint8_t channel;
     uint32_t radio_baud;
+    uint8_t node_count;
+    uint16_t inter_node_gap_ms;
 } Gateway;
 
 void gateway_run_round(Gateway *gateway, const GatewayIo *io);

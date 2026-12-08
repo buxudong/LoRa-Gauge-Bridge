@@ -3,8 +3,8 @@
 #include <string.h>
 
 enum {
-    NODE_TIMEOUT_MS = 5000,
-    ROUND_INTERVAL_MS = 5000,
+    NODE_TIMEOUT_MS = 1000,
+    ROUND_INTERVAL_MS = 1000,
     MIN_REPLY_BYTE_GAP_MS = 25,
     REPLY_GAP_CHARACTERS = 4,
     MAX_UART_BITS_PER_CHAR = 11, /* Start, eight data, optional parity, stop. */
@@ -130,6 +130,14 @@ void gateway_run_round(Gateway *gateway, const GatewayIo *io)
     uint8_t frame[GATEWAY_REPORT_SIZE] = {0xAA, 0x55};
     uint8_t query[GATEWAY_QUERY_SIZE] = {0, 0, gateway->channel, QUERY_COMMAND, 0, 0};
     RoundReplies round = {0};
+    uint8_t node_count = gateway->node_count;
+    uint16_t inter_node_gap_ms = gateway->inter_node_gap_ms;
+    if (node_count == 0 || node_count > GATEWAY_REPORT_NODE_COUNT) {
+        node_count = GATEWAY_REPORT_NODE_COUNT;
+    }
+    if (inter_node_gap_ms > 60000u) {
+        inter_node_gap_ms = 60000u;
+    }
     round.sequence = ++gateway->sequence;
     round.samples = frame + REPORT_NODE_OFFSET;
     round.parser.byte_gap_ms = reply_byte_gap_ms(gateway->radio_baud);
@@ -137,13 +145,13 @@ void gateway_run_round(Gateway *gateway, const GatewayIo *io)
     memset(round.samples, 0xFF, GATEWAY_REPORT_NODE_COUNT * SAMPLE_SIZE);
 
     const uint32_t round_start = io->millis(io->context);
-    for (uint8_t target = 1; target <= GATEWAY_NODE_COUNT; ++target) {
+    for (uint8_t target = 1; target <= node_count; ++target) {
         /* The overview assigns each node's E22 address from its node ID. */
         put_be16(query, target);
         io->send_query(io->context, query);
         collect_replies(io, &round, target, NODE_TIMEOUT_MS, true);
-        if (target < GATEWAY_NODE_COUNT) {
-            collect_replies(io, &round, target, GATEWAY_INTER_NODE_GAP_MS, false);
+        if (target < node_count && inter_node_gap_ms > 0) {
+            collect_replies(io, &round, target, inter_node_gap_ms, false);
         }
     }
     const uint32_t round_end = io->millis(io->context);

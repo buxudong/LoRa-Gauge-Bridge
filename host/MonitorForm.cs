@@ -65,7 +65,11 @@ namespace LoRaGaugeHost
 
             refresh.Click += delegate { RefreshPorts(); };
             connect.Click += delegate { ToggleConnection(); };
-            ports.SelectedIndexChanged += delegate { connect.Enabled = ports.SelectedIndex >= 0 || serial != null; };
+            ports.SelectedIndexChanged += delegate
+            {
+                if (serial == null)
+                    UpdatePortSelection();
+            };
             receiveTimer.Tick += delegate { Receive(); };
             RefreshPorts();
             ClearReport();
@@ -153,12 +157,17 @@ namespace LoRaGaugeHost
             Array.Sort(names, StringComparer.OrdinalIgnoreCase);
             ports.Items.Clear();
             ports.Items.AddRange(names);
-            int index = ports.Items.IndexOf(selected ?? "COM9");
-            if (index < 0)
-                index = ports.Items.IndexOf("COM9");
-            ports.SelectedIndex = index >= 0 ? index : (names.Length > 0 ? 0 : -1);
+            int index = Array.IndexOf(names, selected);
+            ports.SelectedIndex = index >= 0 ? index : (names.Length == 1 ? 0 : -1);
+            UpdatePortSelection();
+        }
+
+        private void UpdatePortSelection()
+        {
             connect.Enabled = ports.SelectedIndex >= 0;
-            SetConnectionStatus(names.Length == 0 ? "未检测到串口" : "未连接", Muted);
+            string status = ports.Items.Count == 0 ? "未检测到串口"
+                : connect.Enabled ? "未连接" : "请选择串口";
+            SetConnectionStatus(status, Muted);
         }
 
         private void ToggleConnection()
@@ -179,10 +188,11 @@ namespace LoRaGaugeHost
             try
             {
                 candidate.Open();
+                candidate.DiscardInBuffer();
             }
             catch (Exception error)
             {
-                candidate.Dispose();
+                DisposePort(candidate);
                 if (!(error is IOException || error is UnauthorizedAccessException || error is InvalidOperationException))
                     throw;
                 SetConnectionStatus("打开 " + name + " 失败：" + error.Message, Alert);
@@ -202,6 +212,9 @@ namespace LoRaGaugeHost
 
         private void Receive()
         {
+            if (serial == null)
+                return;
+
             try
             {
                 int available = Math.Min(serial.BytesToRead, receiveBuffer.Length);
@@ -291,14 +304,7 @@ namespace LoRaGaugeHost
 
         private void Disconnect(string message, Color color)
         {
-            try
-            {
-                ClosePort();
-            }
-            catch (IOException)
-            {
-                // An unplugged port is already unavailable.
-            }
+            ClosePort();
             ports.Enabled = true;
             refresh.Enabled = true;
             connect.Text = "连接";
@@ -311,15 +317,26 @@ namespace LoRaGaugeHost
             SerialPort closing = serial;
             serial = null;
             if (closing != null)
-                closing.Dispose();
+                DisposePort(closing);
+        }
+
+        private static void DisposePort(SerialPort port)
+        {
+            try
+            {
+                port.Dispose();
+            }
+            catch (IOException)
+            {
+                // An unplugged port is already unavailable.
+            }
         }
 
         protected override void Dispose(bool disposing)
         {
             if (disposing)
             {
-                try { ClosePort(); }
-                catch (IOException) { }
+                ClosePort();
                 receiveTimer.Dispose();
             }
             base.Dispose(disposing);

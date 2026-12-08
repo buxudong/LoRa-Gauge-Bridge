@@ -410,6 +410,11 @@
               <FilePath>.\src\e22_config.h</FilePath>
             </File>
             <File>
+              <FileName>board_stm32f103.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\src\board_stm32f103.h</FilePath>
+            </File>
+            <File>
               <FileName>stm32f10x_conf.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\src\stm32f10x_conf.h</FilePath>

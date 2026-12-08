@@ -52,10 +52,9 @@ namespace LoRaGaugeHost
         public void Feed(byte[] data, int count, Action<GatewayReport> onReport)
         {
             for (int i = 0; i < count; i++)
-            {
                 pending.Add(data[i]);
-                ParseAvailable(onReport);
-            }
+
+            ParseAvailable(onReport);
         }
 
         private void ParseAvailable(Action<GatewayReport> onReport)
@@ -77,7 +76,7 @@ namespace LoRaGaugeHost
                         GatewayReport report = Decode();
                         pending.RemoveRange(0, FrameLength);
                         onReport(report);
-                        return;
+                        continue;
                     }
                 }
 

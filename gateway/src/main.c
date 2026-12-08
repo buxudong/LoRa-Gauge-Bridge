@@ -7,6 +7,22 @@
 #include "board_stm32f103.h"
 #endif
 
+#if defined(__CC_ARM)
+#pragma import(__use_no_semihosting)
+#elif defined(__ARMCC_VERSION)
+__asm(".global __use_no_semihosting\n");
+#endif
+
+#if defined(__ARMCC_VERSION)
+void _sys_exit(int status)
+{
+    (void)status;
+    NVIC_SystemReset();
+    for (;;) {
+    }
+}
+#endif
+
 enum {
     PC_BAUD = 115200,
     CONFIG_BAUD = 9600,
@@ -154,6 +170,7 @@ static E22ConfigResult read_saved_settings(E22Config *config)
     uart_write(USART2, request, sizeof request);
     const uint32_t start = uptime_ms;
     while (count < sizeof response && uptime_ms - start < CONFIG_TIMEOUT_MS) {
+        watchdog_service(uptime_ms);
         uint8_t byte;
         const GatewayRx status = board_uart_read(USART2, &byte);
         if (status == GATEWAY_RX_LOST) {
@@ -239,6 +256,8 @@ int main(void)
     start_radio(&radio_config);
     gateway.channel = radio_config.channel;
     gateway.radio_baud = radio_config.baud;
+    gateway.node_count = GATEWAY_NODE_COUNT;
+    gateway.inter_node_gap_ms = GATEWAY_INTER_NODE_GAP_MS;
 
     for (;;) {
         gateway_run_round(&gateway, &io);

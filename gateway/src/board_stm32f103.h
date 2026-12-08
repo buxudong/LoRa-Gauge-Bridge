@@ -56,8 +56,11 @@ static void board_init(void)
     gpio.GPIO_Mode = GPIO_Mode_AF_PP;
     gpio.GPIO_Speed = GPIO_Speed_2MHz;
     GPIO_Init(GPIOA, &gpio);
-    gpio.GPIO_Pin = GPIO_Pin_3 | GPIO_Pin_10 | CONFIG_KEY;
+    gpio.GPIO_Pin = GPIO_Pin_3 | CONFIG_KEY;
     gpio.GPIO_Mode = GPIO_Mode_IPU;
+    GPIO_Init(GPIOA, &gpio);
+    gpio.GPIO_Pin = GPIO_Pin_10;
+    gpio.GPIO_Mode = GPIO_Mode_IN_FLOATING; /* FT input driven by the USB-powered CH340. */
     GPIO_Init(GPIOA, &gpio);
 
     board_radio_mode(true);

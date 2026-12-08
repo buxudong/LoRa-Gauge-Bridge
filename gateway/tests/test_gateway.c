@@ -148,7 +148,13 @@ static void assert_report(const uint8_t report[92], uint16_t seq,
 static void test_round(bool all_timeout)
 {
     TestBus bus = {0};
-    Gateway gateway = { .sequence = 0xFFFF, .channel = 0x29, .radio_baud = 1200 };
+    Gateway gateway = {
+        .sequence = 0xFFFF,
+        .channel = 0x29,
+        .radio_baud = 1200,
+        .node_count = GATEWAY_NODE_COUNT,
+        .inter_node_gap_ms = GATEWAY_INTER_NODE_GAP_MS
+    };
     GatewayIo io = { &bus, millis, send_query, receive, send_report, idle };
     bus.clock = UINT32_MAX - 50;
     bus.all_timeout = all_timeout;
@@ -160,17 +166,19 @@ static void test_round(bool all_timeout)
         assert(memcmp(bus.queries[i], query, sizeof query) == 0);
     }
     const uint32_t gaps = (GATEWAY_NODE_COUNT - 1) * GATEWAY_INTER_NODE_GAP_MS;
+    /* Design timeout (1000 ms) plus the simulated query transmission time. */
+    const uint32_t timed_out_query_ms = bus.simulated_tx_ms + 1000;
     uint32_t expected_ms;
     if (all_timeout) {
         for (unsigned i = 1; i < GATEWAY_NODE_COUNT; ++i) {
-            assert(bus.query_times[i] - bus.query_times[i - 1] == 5007 + GATEWAY_INTER_NODE_GAP_MS);
+            assert(bus.query_times[i] - bus.query_times[i - 1] == timed_out_query_ms + GATEWAY_INTER_NODE_GAP_MS);
         }
-        expected_ms = 5007 * GATEWAY_NODE_COUNT + gaps;
+        expected_ms = timed_out_query_ms * GATEWAY_NODE_COUNT + gaps;
     } else {
         assert(bus.query_times[1] - bus.query_times[0] == 7 + GATEWAY_INTER_NODE_GAP_MS);
-        assert(bus.query_times[2] - bus.query_times[1] == 5007 + GATEWAY_INTER_NODE_GAP_MS);
+        assert(bus.query_times[2] - bus.query_times[1] == timed_out_query_ms + GATEWAY_INTER_NODE_GAP_MS);
         assert(bus.query_times[3] - bus.query_times[2] == 7 + GATEWAY_INTER_NODE_GAP_MS);
-        expected_ms = 7 * GATEWAY_NODE_COUNT + 5000 + 26 + gaps;
+        expected_ms = bus.simulated_tx_ms * (GATEWAY_NODE_COUNT - 1) + timed_out_query_ms + 26 + gaps;
         assert(memcmp(bus.report + 12, sample1, 6) == 0);
         assert(memcmp(bus.report + 18, sample1, 6) == 0);
         assert(memcmp(bus.report + 24, sample3, 6) == 0);
@@ -183,13 +191,19 @@ static void test_round(bool all_timeout)
     for (unsigned i = all_timeout ? 12 : 12 + GATEWAY_NODE_COUNT * 6; i < 90; ++i) {
         assert(bus.report[i] == 0xFF);
     }
-    assert(bus.clock - bus.report_time == 5000);
+    /* The round interval includes the time spent transmitting the report. */
+    assert(bus.clock - bus.report_time == 1000);
 }
 
 static void test_duration_saturation(void)
 {
     TestBus bus = {0};
-    Gateway gateway = { .channel = 0x29, .radio_baud = 9600 };
+    Gateway gateway = {
+        .channel = 0x29,
+        .radio_baud = 9600,
+        .node_count = GATEWAY_NODE_COUNT,
+        .inter_node_gap_ms = GATEWAY_INTER_NODE_GAP_MS
+    };
     GatewayIo io = { &bus, millis, send_query, receive, send_report, idle };
     bus.all_timeout = true;
     bus.simulated_tx_ms = (UINT16_MAX + 1u) * 100u;
