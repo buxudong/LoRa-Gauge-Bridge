@@ -76,7 +76,7 @@
                 <mxCell id="sma_ant" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;外置 SMA 天线&lt;/b&gt;&lt;br&gt;50Ω 微带线&lt;br&gt;+ π型匹配网络&lt;br&gt;(备用 IPEX)" vertex="1">
                     <mxGeometry height="84" width="130" x="50" y="357" as="geometry"/>
                 </mxCell>
-                <mxCell id="usb_cfg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;USB Type-C + CH340N&lt;/b&gt;&lt;br&gt;USART1 (PA9/PA10)&lt;br&gt;PC 有线配置 / 调试口" vertex="1">
+                <mxCell id="usb_cfg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;USB Type-C + CH340N&lt;/b&gt;&lt;br&gt;仅 USB VBUS→独立LDO供电 (拔USB=0µA)&lt;br&gt;USART1 (PA9/PA10 串1kΩ防倒灌)" vertex="1">
                     <mxGeometry height="72" width="190" x="240" y="480" as="geometry"/>
                 </mxCell>
                 <mxCell id="swd_port" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;SWD 下载口 (5P)&lt;/b&gt;&lt;br&gt;ST-LINK 有线烧录&lt;br&gt;PA13 / PA14 / NRST" vertex="1">
@@ -168,7 +168,7 @@
                 <mxCell id="ai_term" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.5;fontSize=10.5;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路 AI 端子 + 24V防护&lt;/b&gt;&lt;br&gt;磁珠 + 50mA PPTC + 51Ω(1206)&lt;br&gt;+ 6.2V 稳压管 (1SMA5920B)&lt;br&gt;误接 24V 触发 ~292mA 跳断" vertex="1">
                     <mxGeometry height="92" width="205" x="1365" y="430" as="geometry"/>
                 </mxCell>
-                <mxCell id="di_circuit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路 DI 干接点调理 (PB12 / PB13)&lt;/b&gt;&lt;br&gt;10kΩ 上拉 + 1kΩ/100nF 消抖 + SMBJ3.3A" vertex="1">
+                <mxCell id="di_circuit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路 DI 干接点调理 (PB12 / PB13)&lt;/b&gt;&lt;br&gt;PC6 受控 10kΩ 上拉 (休眠0µA) + RC + SMBJ3.3A" vertex="1">
                     <mxGeometry height="58" width="320" x="905" y="542" as="geometry"/>
                 </mxCell>
                 <mxCell id="di_term" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路 DI 干接点端子&lt;/b&gt;&lt;br&gt;非隔离共地输入" vertex="1">
@@ -189,7 +189,7 @@
                 <mxCell id="do_term" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路隔离 DO 端子&lt;/b&gt;&lt;br&gt;无极性干触点输出&lt;br&gt;(后期控阀备用)" vertex="1">
                     <mxGeometry height="74" width="205" x="1365" y="640" as="geometry"/>
                 </mxCell>
-                <mxCell id="iso_pwr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=10.5;fontFamily=Microsoft YaHei;" value="&lt;b&gt;受控隔离电源 (PC7 控 PMOS)&lt;/b&gt;&lt;br&gt;B0303XT-1WR3 (3.3V→隔离3.3V · 休眠断电)" vertex="1">
+                <mxCell id="iso_pwr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=10.5;fontFamily=Microsoft YaHei;" value="&lt;b&gt;受控隔离电源 (PC7 控 PMOS)&lt;/b&gt;&lt;br&gt;同步切断 B0303XT + 隔离器原边 VDD1 (休眠0µA)" vertex="1">
                     <mxGeometry height="58" width="320" x="905" y="738" as="geometry"/>
                 </mxCell>
                 <mxCell id="iso_ic" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=1.8;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;4通道 (2+2) 数字隔离器&lt;/b&gt;&lt;br&gt;CA-IS3742LW / NSi8242D1 (SOIC-16)&lt;br&gt;USART3 (PB10/11) + UART4 (PC10/11)" vertex="1">
