@@ -13,22 +13,22 @@
                 <mxCell id="vin_term" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;外部电源端子 (2P)&lt;/b&gt;&lt;br&gt;网关: 外置 220V→5V 模块&lt;br&gt;节点: 锂电池 3.0~4.2V" vertex="1">
                     <mxGeometry height="68" width="180" x="50" y="108" as="geometry"/>
                 </mxCell>
-                <mxCell id="pptc_tvs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;PPTC + TVS 浪涌&lt;/b&gt;&lt;br&gt;1A/30V 自恢复保险丝&lt;br&gt;SMBJ15A (钳位 24.4V)" vertex="1">
+                <mxCell id="pptc_tvs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;PPTC + TVS 浪涌&lt;/b&gt;&lt;br&gt;1A/30V 自恢复保险丝&lt;br&gt;SMBJ15CA 双向 (±24.4V)" vertex="1">
                     <mxGeometry height="68" width="160" x="265" y="108" as="geometry"/>
                 </mxCell>
                 <mxCell id="pmos_rpp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;双背靠背 -30V 低阈值 PMOS&lt;/b&gt;&lt;br&gt;AO3401A / AO4407A (-2.5V导通)&lt;br&gt;防反接 + 过压关断 + 12V钳位" vertex="1">
                     <mxGeometry height="68" width="160" x="460" y="108" as="geometry"/>
                 </mxCell>
-                <mxCell id="ovp_ic" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;分立精密 OVP 检测&lt;/b&gt;&lt;br&gt;TL431 + MMBT5401(150V)&lt;br&gt;2.5~5.4V通 · &amp;gt;5.45V切断" vertex="1">
+                <mxCell id="ovp_ic" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;分立精密 OVP 检测&lt;/b&gt;&lt;br&gt;TL431 + MMBT5401(150V)&lt;br&gt;2.5~5.3V通 · &amp;gt;5.36V切断" vertex="1">
                     <mxGeometry height="68" width="175" x="655" y="108" as="geometry"/>
                 </mxCell>
                 <mxCell id="or_ext" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;理想二极管防倒灌&lt;/b&gt;&lt;br&gt;LM66100&lt;br&gt;压降~40mV · 150nA" vertex="1">
                     <mxGeometry height="68" width="150" x="865" y="108" as="geometry"/>
                 </mxCell>
-                <mxCell id="usb_vbus" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;USB Type-C VBUS (5V)&lt;/b&gt;&lt;br&gt;插电脑直接供电调试" vertex="1">
+                <mxCell id="usb_vbus" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;USB Type-C VBUS (5V)&lt;/b&gt;&lt;br&gt;USBLC6-2SC6 ESD + 直接供电" vertex="1">
                     <mxGeometry height="58" width="175" x="655" y="200" as="geometry"/>
                 </mxCell>
-                <mxCell id="or_usb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;PPTC + 防倒灌&lt;/b&gt;&lt;br&gt;500mA + LM66100/肖特基" vertex="1">
+                <mxCell id="or_usb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;PPTC + SMBJ5.0A + 防倒灌&lt;/b&gt;&lt;br&gt;500mA + 浪涌钳位 + LM66100" vertex="1">
                     <mxGeometry height="58" width="150" x="865" y="200" as="geometry"/>
                 </mxCell>
                 <mxCell id="tps63001" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FED7AA;strokeColor=#C2410C;strokeWidth=2;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;TPS63001 四管同步升降压&lt;/b&gt;&lt;br&gt;输入 1.8~5.5V → 固定 &lt;b&gt;3.30V&lt;/b&gt;&lt;br&gt;2.2µH 电感 · 1.2A+&lt;br&gt;PC8 控 PS/SYNC (PWM/PFM)" vertex="1">
@@ -168,7 +168,7 @@
                 <mxCell id="ai_term" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.5;fontSize=10.5;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路 AI 端子 + 24V防护&lt;/b&gt;&lt;br&gt;磁珠 + 50mA PPTC + 51Ω(2010/2512)&lt;br&gt;+ 6.2V 稳压管 (1SMA5920B)&lt;br&gt;误接 24V 触发 ~292mA 跳断" vertex="1">
                     <mxGeometry height="92" width="205" x="1365" y="430" as="geometry"/>
                 </mxCell>
-                <mxCell id="di_circuit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路 DI 干接点调理 (PB12 / PB13)&lt;/b&gt;&lt;br&gt;PC6 受控 10kΩ 上拉 (休眠0µA) + RC + SMBJ3.3A" vertex="1">
+                <mxCell id="di_circuit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路 DI 干接点调理 (PB12 / PB13)&lt;/b&gt;&lt;br&gt;PA8 独立受控 10kΩ 上拉 (休眠0µA) + RC + SMBJ3.3A" vertex="1">
                     <mxGeometry height="58" width="320" x="905" y="542" as="geometry"/>
                 </mxCell>
                 <mxCell id="di_term" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路 DI 干接点端子&lt;/b&gt;&lt;br&gt;非隔离共地输入" vertex="1">
