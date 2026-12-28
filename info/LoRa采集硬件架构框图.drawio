@@ -16,10 +16,10 @@
                 <mxCell id="pptc_tvs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;PPTC + TVS 浪涌&lt;/b&gt;&lt;br&gt;1A/30V 自恢复保险丝&lt;br&gt;SMBJ15CA 双向 (±24.4V)" vertex="1">
                     <mxGeometry height="68" width="160" x="265" y="108" as="geometry"/>
                 </mxCell>
-                <mxCell id="pmos_rpp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;双背靠背 -30V 低阈值 PMOS&lt;/b&gt;&lt;br&gt;AO3401A / AO4407A (-2.5V导通)&lt;br&gt;防反接 + 过压关断 + 12V钳位" vertex="1">
+                <mxCell id="pmos_rpp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;双背靠背 -30V 低阈值 PMOS&lt;/b&gt;&lt;br&gt;AO3401A / DMG3415U (-2.5V导通)&lt;br&gt;防反接 + 过压关断 + 8.2/9.1V钳位" vertex="1">
                     <mxGeometry height="68" width="160" x="460" y="108" as="geometry"/>
                 </mxCell>
-                <mxCell id="ovp_ic" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;分立精密 OVP 检测&lt;/b&gt;&lt;br&gt;TL431 + MMBT5401(150V)&lt;br&gt;2.5~5.3V通 · &amp;gt;5.36V切断" vertex="1">
+                <mxCell id="ovp_ic" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;分立精密 OVP 检测&lt;/b&gt;&lt;br&gt;ATL431 + MMBT5401(150V)&lt;br&gt;2.5~5.25V通 · &amp;gt;5.37V切断" vertex="1">
                     <mxGeometry height="68" width="175" x="655" y="108" as="geometry"/>
                 </mxCell>
                 <mxCell id="or_ext" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;理想二极管防倒灌&lt;/b&gt;&lt;br&gt;LM66100&lt;br&gt;压降~40mV · 150nA" vertex="1">
