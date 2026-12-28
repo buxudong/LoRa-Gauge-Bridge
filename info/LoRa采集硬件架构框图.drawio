@@ -73,7 +73,7 @@
                 <mxCell id="e22_mod" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;LoRa 模组 E22-400T22S&lt;/b&gt;&lt;br&gt;3.3V 供电 · 22dBm · 邮票孔&lt;br&gt;USART2 (PA2/PA3)&lt;br&gt;M0/M1 (PB8/PB9)&lt;br&gt;RESET(PC4) · AUX(PC5 EXTI)" vertex="1">
                     <mxGeometry height="108" width="215" x="215" y="345" as="geometry"/>
                 </mxCell>
-                <mxCell id="sma_ant" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;外置 SMA 天线&lt;/b&gt;&lt;br&gt;50Ω 微带线&lt;br&gt;+ π型匹配网络&lt;br&gt;(备用 IPEX)" vertex="1">
+                <mxCell id="sma_ant" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;外置 SMA-K 天线&lt;/b&gt;&lt;br&gt;IPEX 转 SMA-K 馈线&lt;br&gt;短棒 / 吸盘天线通用&lt;br&gt;(Pin12 ANT 悬空)" vertex="1">
                     <mxGeometry height="84" width="130" x="50" y="357" as="geometry"/>
                 </mxCell>
                 <mxCell id="usb_cfg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;USB Type-C + CH340N&lt;/b&gt;&lt;br&gt;仅 USB VBUS→独立LDO供电 (拔USB=0µA)&lt;br&gt;USART1 (PA9/PA10 串1kΩ防倒灌)" vertex="1">
@@ -85,7 +85,7 @@
                 <mxCell id="role_key" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=11;align=left;spacingLeft=10;fontFamily=Microsoft YaHei;" value="&lt;b&gt;角色拨码与状态指示（共用）&lt;/b&gt;&lt;br&gt;• 拨码开关 SW_ROLE (PC9)：ON=网关 / OFF=节点&lt;br&gt;• 配置按键 KEY_CFG (PA0) · 复位按键 NRST&lt;br&gt;• 指示灯：LED_SYS (PB0) / LED_RF (PB1)" vertex="1">
                     <mxGeometry height="95" width="380" x="50" y="578" as="geometry"/>
                 </mxCell>
-                <mxCell id="e_rf" edge="1" parent="1" source="sma_ant" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1D4ED8;strokeWidth=2;endArrow=classic;startArrow=classic;fontSize=10;fontFamily=Microsoft YaHei;" target="e22_mod" value="50Ω">
+                <mxCell id="e_rf" edge="1" parent="1" source="sma_ant" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1D4ED8;strokeWidth=2;endArrow=classic;startArrow=classic;fontSize=10;fontFamily=Microsoft YaHei;" target="e22_mod" value="IPEX馈线">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
                 <mxCell id="zone_gw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=1.8;dashed=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#15803D;fontFamily=Microsoft YaHei;" value="网关专属区（量产节点 BOM 空贴 DNP）" vertex="1">
