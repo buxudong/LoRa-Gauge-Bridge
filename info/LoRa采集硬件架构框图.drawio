@@ -1,0 +1,281 @@
+﻿<mxfile host="65bd71144e">
+    <diagram id="lora-gauge-hw-arch" name="硬件架构框图">
+        <mxGraphModel dx="1595" dy="767" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="1000" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B365D;strokeColor=#1B365D;fontColor=#FFFFFF;fontSize=17;fontStyle=1;fontFamily=Microsoft YaHei;" value="LoRa 采集系统定制硬件架构框图（同 PCB 双 BOM · 网关 / 节点共用 · 统一 3.3V 主轨）" vertex="1">
+                    <mxGeometry height="42" width="1560" x="30" y="15" as="geometry"/>
+                </mxCell>
+                <mxCell id="zone_pwr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8F0;strokeColor=#D97706;strokeWidth=2;dashed=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#9A3412;fontFamily=Microsoft YaHei;" value="统一电源与保护区（网关外置 5V / 节点锂电 3.0~4.2V / USB 5V，全程稳出 3.30V）" vertex="1">
+                    <mxGeometry height="215" width="1560" x="30" y="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="vin_term" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;外部电源端子 (2P)&lt;/b&gt;&lt;br&gt;网关: 外置 220V→5V 模块&lt;br&gt;节点: 锂电池 3.0~4.2V" vertex="1">
+                    <mxGeometry height="68" width="180" x="50" y="108" as="geometry"/>
+                </mxCell>
+                <mxCell id="pptc_tvs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;PPTC + TVS 浪涌&lt;/b&gt;&lt;br&gt;1A/30V 自恢复保险丝&lt;br&gt;SMBJ24A (防高压尖峰)" vertex="1">
+                    <mxGeometry height="68" width="160" x="265" y="108" as="geometry"/>
+                </mxCell>
+                <mxCell id="pmos_rpp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;PMOS 低压降防反接&lt;/b&gt;&lt;br&gt;≥30V P-MOSFET&lt;br&gt;G-S 12V 稳压管钳位" vertex="1">
+                    <mxGeometry height="68" width="160" x="460" y="108" as="geometry"/>
+                </mxCell>
+                <mxCell id="ovp_ic" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;OVP 过压保护芯片&lt;/b&gt;&lt;br&gt;ETA7014 / WS3210&lt;br&gt;耐压28~30V · &amp;gt;5.8V切断" vertex="1">
+                    <mxGeometry height="68" width="175" x="655" y="108" as="geometry"/>
+                </mxCell>
+                <mxCell id="or_ext" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;理想二极管防倒灌&lt;/b&gt;&lt;br&gt;LM66100&lt;br&gt;压降~40mV · 150nA" vertex="1">
+                    <mxGeometry height="68" width="150" x="865" y="108" as="geometry"/>
+                </mxCell>
+                <mxCell id="usb_vbus" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;USB Type-C VBUS (5V)&lt;/b&gt;&lt;br&gt;插电脑直接供电调试" vertex="1">
+                    <mxGeometry height="58" width="175" x="655" y="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="or_usb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;PPTC + 防倒灌&lt;/b&gt;&lt;br&gt;500mA + LM66100/肖特基" vertex="1">
+                    <mxGeometry height="58" width="150" x="865" y="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="tps63001" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FED7AA;strokeColor=#C2410C;strokeWidth=2;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;TPS63001 四管同步升降压&lt;/b&gt;&lt;br&gt;输入 1.8~5.5V → 固定 &lt;b&gt;3.30V&lt;/b&gt;&lt;br&gt;2.2µH 电感 · 1.2A+&lt;br&gt;PC8 控 PS/SYNC (PWM/PFM)" vertex="1">
+                    <mxGeometry height="96" width="215" x="1065" y="132" as="geometry"/>
+                </mxCell>
+                <mxCell id="vcc_3v3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;strokeWidth=2;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;主电源轨 VCC_3V3&lt;/b&gt;&lt;br&gt;供 MCU / E22 / W5500 / 外设" vertex="1">
+                    <mxGeometry height="56" width="230" x="1335" y="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="vdda_filt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;模拟电源 VDDA&lt;/b&gt;&lt;br&gt;磁珠 600Ω + 1µF + 100nF&lt;br&gt;供 MCU ADC &amp;amp; AI 双运放" vertex="1">
+                    <mxGeometry height="64" width="230" x="1335" y="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_p1" edge="1" parent="1" source="vin_term" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C2410C;strokeWidth=2;endArrow=classic;" target="pptc_tvs">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_p2" edge="1" parent="1" source="pptc_tvs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C2410C;strokeWidth=2;endArrow=classic;" target="pmos_rpp">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_p3" edge="1" parent="1" source="pmos_rpp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C2410C;strokeWidth=2;endArrow=classic;" target="ovp_ic">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_p4" edge="1" parent="1" source="ovp_ic" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C2410C;strokeWidth=2;endArrow=classic;" target="or_ext">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_p5" edge="1" parent="1" source="or_ext" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C2410C;strokeWidth=2;endArrow=classic;fontSize=10;fontFamily=Microsoft YaHei;" target="tps63001" value="PWR_IN">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_p6" edge="1" parent="1" source="usb_vbus" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=classic;" target="or_usb">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_p7" edge="1" parent="1" source="or_usb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C2410C;strokeWidth=2;endArrow=classic;" target="tps63001">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_p8" edge="1" parent="1" source="tps63001" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B91C1C;strokeWidth=2;endArrow=classic;" target="vcc_3v3">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_p9" edge="1" parent="1" source="tps63001" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B91C1C;strokeWidth=2;endArrow=classic;" target="vdda_filt">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="zone_common" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F9FF;strokeColor=#0284C7;strokeWidth=1.8;dashed=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#0369A1;fontFamily=Microsoft YaHei;" value="共用射频、配置与调试区（网关 &amp; 节点均贴装）" vertex="1">
+                    <mxGeometry height="390" width="420" x="30" y="305" as="geometry"/>
+                </mxCell>
+                <mxCell id="e22_mod" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;LoRa 模组 E22-400T22S&lt;/b&gt;&lt;br&gt;3.3V 供电 · 22dBm · 邮票孔&lt;br&gt;USART2 (PA2/PA3)&lt;br&gt;M0/M1 (PB8/PB9)&lt;br&gt;RESET(PC4) · AUX(PC5 EXTI)" vertex="1">
+                    <mxGeometry height="108" width="215" x="215" y="345" as="geometry"/>
+                </mxCell>
+                <mxCell id="sma_ant" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;外置 SMA 天线&lt;/b&gt;&lt;br&gt;50Ω 微带线&lt;br&gt;+ π型匹配网络&lt;br&gt;(备用 IPEX)" vertex="1">
+                    <mxGeometry height="84" width="130" x="50" y="357" as="geometry"/>
+                </mxCell>
+                <mxCell id="usb_cfg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;USB Type-C + CH340N&lt;/b&gt;&lt;br&gt;USART1 (PA9/PA10)&lt;br&gt;PC 有线配置 / 调试口" vertex="1">
+                    <mxGeometry height="72" width="190" x="240" y="480" as="geometry"/>
+                </mxCell>
+                <mxCell id="swd_port" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;SWD 下载口 (5P)&lt;/b&gt;&lt;br&gt;ST-LINK 有线烧录&lt;br&gt;PA13 / PA14 / NRST" vertex="1">
+                    <mxGeometry height="72" width="165" x="50" y="480" as="geometry"/>
+                </mxCell>
+                <mxCell id="role_key" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=11;align=left;spacingLeft=10;fontFamily=Microsoft YaHei;" value="&lt;b&gt;角色拨码与状态指示（共用）&lt;/b&gt;&lt;br&gt;• 拨码开关 SW_ROLE (PC9)：ON=网关 / OFF=节点&lt;br&gt;• 配置按键 KEY_CFG (PA0) · 复位按键 NRST&lt;br&gt;• 指示灯：LED_SYS (PB0) / LED_RF (PB1)" vertex="1">
+                    <mxGeometry height="95" width="380" x="50" y="578" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_rf" edge="1" parent="1" source="sma_ant" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1D4ED8;strokeWidth=2;endArrow=classic;startArrow=classic;fontSize=10;fontFamily=Microsoft YaHei;" target="e22_mod" value="50Ω">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="zone_gw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=1.8;dashed=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#15803D;fontFamily=Microsoft YaHei;" value="网关专属区（量产节点 BOM 空贴 DNP）" vertex="1">
+                    <mxGeometry height="205" width="420" x="30" y="715" as="geometry"/>
+                </mxCell>
+                <mxCell id="rj45_port" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#15803D;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;RJ45 以太网口&lt;/b&gt;&lt;br&gt;集成变压器 HR911105A&lt;br&gt;100Ω 差分 + ESD&lt;br&gt;Modbus TCP 上行" vertex="1">
+                    <mxGeometry height="104" width="155" x="50" y="768" as="geometry"/>
+                </mxCell>
+                <mxCell id="w5500_ic" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBF7D0;strokeColor=#15803D;strokeWidth=1.8;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;以太网芯片 W5500&lt;/b&gt;&lt;br&gt;SPI1 (PA4~PA7)&lt;br&gt;RST(PC2) · INT(PC3)&lt;br&gt;25MHz 晶振 · 硬件协议栈&lt;br&gt;Modbus TCP 从站" vertex="1">
+                    <mxGeometry height="124" width="190" x="240" y="758" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_eth" edge="1" parent="1" source="rj45_port" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#15803D;strokeWidth=2;endArrow=classic;startArrow=classic;" target="w5500_ic">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="zone_mcu" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#1E293B;fontFamily=Microsoft YaHei;" value="核心主控区（网关 &amp; 节点共用）" vertex="1">
+                    <mxGeometry height="615" width="320" x="505" y="305" as="geometry"/>
+                </mxCell>
+                <mxCell id="clk_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#475569;strokeWidth=1.5;fontSize=11;align=left;spacingLeft=10;fontFamily=Microsoft YaHei;" value="&lt;b&gt;双时钟系统&lt;/b&gt;&lt;br&gt;• HSE: 8 MHz (PD0 / PD1)&lt;br&gt;• LSE: 32.768 kHz (PC14 / PC15, RTC 休眠唤醒)" vertex="1">
+                    <mxGeometry height="78" width="280" x="525" y="345" as="geometry"/>
+                </mxCell>
+                <mxCell id="mcu_core" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=2.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;STM32F103RCT6&lt;/font&gt;&lt;/b&gt;&lt;br&gt;LQFP64 · 72 MHz&lt;br&gt;256 KB Flash / 48 KB RAM&lt;br&gt;────────────────────&lt;br&gt;• 原生 5 路串口 (USART1~3, UART4~5)&lt;br&gt;• 12-bit ADC (PC0 / PC1)&lt;br&gt;• SPI1 (PA4~PA7 → W5500)&lt;br&gt;• EXTI0(按键) / EXTI3(网口) / EXTI5(AUX)&lt;br&gt;• 电源管理: PC6(传感器) / PC7(隔离) / PC8(PWM)&lt;br&gt;• 角色识别: 上电读 PC9 拨码自动切换" vertex="1">
+                    <mxGeometry height="330" width="280" x="525" y="458" as="geometry"/>
+                </mxCell>
+                <mxCell id="uart5_tp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#475569;strokeWidth=1.2;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;预留调试测试点&lt;/b&gt;&lt;br&gt;UART5 (PC12 / PD2) 备用焊盘" vertex="1">
+                    <mxGeometry height="62" width="280" x="525" y="828" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_clk" edge="1" parent="1" source="clk_box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;" target="mcu_core">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_u5" edge="1" parent="1" source="mcu_core" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=1.2;dashed=1;endArrow=classic;startArrow=classic;" target="uart5_tp">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_mcu_e22" edge="1" parent="1" source="e22_mod" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1D4ED8;strokeWidth=1.8;endArrow=classic;startArrow=classic;fontSize=10;fontFamily=Microsoft YaHei;" target="mcu_core" value="USART2 + CTRL">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="475" y="399"/>
+                            <mxPoint x="475" y="510"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_mcu_usb" edge="1" parent="1" source="usb_cfg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1D4ED8;strokeWidth=1.8;endArrow=classic;startArrow=classic;fontSize=10;fontFamily=Microsoft YaHei;" target="mcu_core" value="USART1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="465" y="516"/>
+                            <mxPoint x="465" y="560"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_mcu_role" edge="1" parent="1" source="role_key" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1D4ED8;strokeWidth=1.5;endArrow=classic;startArrow=classic;fontSize=10;fontFamily=Microsoft YaHei;" target="mcu_core" value="PC9/PA0/LED">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="475" y="625"/>
+                            <mxPoint x="475" y="625"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_mcu_w5500" edge="1" parent="1" source="w5500_ic" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#15803D;strokeWidth=2;endArrow=classic;startArrow=classic;fontSize=10;fontFamily=Microsoft YaHei;" target="mcu_core" value="SPI1 + INT/RST">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="475" y="820"/>
+                            <mxPoint x="475" y="730"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="zone_node" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#7E22CE;strokeWidth=1.8;dashed=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#6B21A8;fontFamily=Microsoft YaHei;" value="节点专属采控与隔离通信区（量产网关 BOM 空贴 DNP）" vertex="1">
+                    <mxGeometry height="615" width="710" x="880" y="305" as="geometry"/>
+                </mxCell>
+                <mxCell id="sen_sw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;对外传感器限流开关&lt;/b&gt;&lt;br&gt;SY6280 / RT9742 · 限流 150~200mA&lt;br&gt;PC6 使能 (休眠彻底关断)" vertex="1">
+                    <mxGeometry height="68" width="265" x="905" y="342" as="geometry"/>
+                </mxCell>
+                <mxCell id="sen_term" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;传感器供电端子&lt;/b&gt;&lt;br&gt;3.3V / 最大 100mA + TVS" vertex="1">
+                    <mxGeometry height="68" width="205" x="1365" y="342" as="geometry"/>
+                </mxCell>
+                <mxCell id="ai_amp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;双运放跟随器 + 0.6×分压&lt;/b&gt;&lt;br&gt;TP1542 / LMV358 (VDDA 供电)&lt;br&gt;100k/150k (0.1%) + BAT54S 钳位&lt;br&gt;→ MCU PC0 / PC1 (12-bit ADC)" vertex="1">
+                    <mxGeometry height="92" width="230" x="905" y="430" as="geometry"/>
+                </mxCell>
+                <mxCell id="ai_shunt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E9D5FF;strokeColor=#7E22CE;strokeWidth=1.5;fontSize=10.5;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2P 跳线帽 + 200Ω&lt;/b&gt;&lt;br&gt;拔帽: 0~5V → 0~3.0V&lt;br&gt;插帽: 4~20mA → 0.48~2.4V&lt;br&gt;(超量程支持至 26mA)" vertex="1">
+                    <mxGeometry height="92" width="180" x="1160" y="430" as="geometry"/>
+                </mxCell>
+                <mxCell id="ai_term" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.5;fontSize=10.5;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路 AI 端子 + PPTC&lt;/b&gt;&lt;br&gt;0~5V / 4~20mA(有源)&lt;br&gt;每路串 50mA/30V PPTC&lt;br&gt;防误接 24V 烧采样电阻" vertex="1">
+                    <mxGeometry height="92" width="205" x="1365" y="430" as="geometry"/>
+                </mxCell>
+                <mxCell id="di_circuit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路 DI 干接点调理 (PB12 / PB13)&lt;/b&gt;&lt;br&gt;10kΩ 上拉 + 1kΩ/100nF 消抖 + SMBJ3.3A" vertex="1">
+                    <mxGeometry height="58" width="320" x="905" y="542" as="geometry"/>
+                </mxCell>
+                <mxCell id="di_term" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路 DI 干接点端子&lt;/b&gt;&lt;br&gt;非隔离共地输入" vertex="1">
+                    <mxGeometry height="58" width="205" x="1365" y="542" as="geometry"/>
+                </mxCell>
+                <mxCell id="iso_line" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#DC2626;strokeWidth=2.5;dashPattern=8 4;" value="">
+                    <mxGeometry height="50" relative="1" width="50" as="geometry">
+                        <mxPoint x="1310" y="615" as="sourcePoint"/>
+                        <mxPoint x="1310" y="910" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="iso_label" parent="1" style="text;html=1;strokeColor=none;fillColor=#FEF2F2;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontColor=#DC2626;fontSize=10;fontStyle=1;fontFamily=Microsoft YaHei;" value="电气隔离带 ≥ 2.5mm" vertex="1">
+                    <mxGeometry height="20" width="124" x="1248" y="610" as="geometry"/>
+                </mxCell>
+                <mxCell id="do_iso" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路 PhotoMOS 光耦继电器 (按需 DNP)&lt;/b&gt;&lt;br&gt;TLP241A (SOP-4, 40V / 2A)&lt;br&gt;PB14 / PB15 经 330Ω 直驱 (~6mA)" vertex="1">
+                    <mxGeometry height="74" width="320" x="905" y="640" as="geometry"/>
+                </mxCell>
+                <mxCell id="do_term" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路隔离 DO 端子&lt;/b&gt;&lt;br&gt;无极性干触点输出&lt;br&gt;(后期控阀备用)" vertex="1">
+                    <mxGeometry height="74" width="205" x="1365" y="640" as="geometry"/>
+                </mxCell>
+                <mxCell id="iso_pwr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=10.5;fontFamily=Microsoft YaHei;" value="&lt;b&gt;受控隔离电源 (PC7 控 PMOS)&lt;/b&gt;&lt;br&gt;B0303XT-1WR3 (3.3V→隔离3.3V · 休眠断电)" vertex="1">
+                    <mxGeometry height="58" width="320" x="905" y="738" as="geometry"/>
+                </mxCell>
+                <mxCell id="iso_ic" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=1.8;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;4通道 (2+2) 数字隔离器&lt;/b&gt;&lt;br&gt;CA-IS3742LW / NSi8242D1 (SOIC-16)&lt;br&gt;USART3 (PB10/11) + UART4 (PC10/11)" vertex="1">
+                    <mxGeometry height="78" width="320" x="905" y="818" as="geometry"/>
+                </mxCell>
+                <mxCell id="ttl_term" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路 3.3V 隔离 TTL 端子 (6P)&lt;/b&gt;&lt;br&gt;V_ISO, TX1, RX1, TX2, RX2, G_ISO&lt;br&gt;V_ISO 经 150mA PPTC 引出&lt;br&gt;兼容外置 3.3V TTL-232/485" vertex="1">
+                    <mxGeometry height="114" width="205" x="1365" y="762" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_sen" edge="1" parent="1" source="sen_sw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7E22CE;strokeWidth=1.8;endArrow=classic;" target="sen_term">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ai1" edge="1" parent="1" source="ai_term" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7E22CE;strokeWidth=1.8;endArrow=classic;" target="ai_shunt">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ai2" edge="1" parent="1" source="ai_shunt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7E22CE;strokeWidth=1.8;endArrow=classic;" target="ai_amp">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_di" edge="1" parent="1" source="di_term" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7E22CE;strokeWidth=1.8;endArrow=classic;" target="di_circuit">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_do" edge="1" parent="1" source="do_iso" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=1.8;endArrow=classic;" target="do_term">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_isopwr" edge="1" parent="1" source="iso_pwr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#EA580C;strokeWidth=1.5;endArrow=classic;fontSize=9.5;fontFamily=Microsoft YaHei;" target="iso_ic" value="VCC_ISO_3V3">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_ttl" edge="1" parent="1" source="iso_ic" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=1.8;endArrow=classic;startArrow=classic;" target="ttl_term">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1265" y="857"/>
+                            <mxPoint x="1265" y="819"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_mcu_sen" edge="1" parent="1" source="mcu_core" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7E22CE;strokeWidth=1.5;endArrow=classic;fontSize=10;fontFamily=Microsoft YaHei;" target="sen_sw" value="PC6">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="850" y="485"/>
+                            <mxPoint x="850" y="376"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_mcu_ai" edge="1" parent="1" source="ai_amp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7E22CE;strokeWidth=1.8;endArrow=classic;fontSize=10;fontFamily=Microsoft YaHei;" target="mcu_core" value="PC0/PC1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="862" y="476"/>
+                            <mxPoint x="862" y="535"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_mcu_di" edge="1" parent="1" source="di_circuit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7E22CE;strokeWidth=1.5;endArrow=classic;fontSize=10;fontFamily=Microsoft YaHei;" target="mcu_core" value="PB12/13">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="850" y="571"/>
+                            <mxPoint x="850" y="595"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_mcu_do" edge="1" parent="1" source="mcu_core" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7E22CE;strokeWidth=1.5;endArrow=classic;fontSize=10;fontFamily=Microsoft YaHei;" target="do_iso" value="PB14/15">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="862" y="655"/>
+                            <mxPoint x="862" y="677"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_mcu_isopwr" edge="1" parent="1" source="mcu_core" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#EA580C;strokeWidth=1.5;endArrow=classic;fontSize=10;fontFamily=Microsoft YaHei;" target="iso_pwr" value="PC7">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="850" y="715"/>
+                            <mxPoint x="850" y="767"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_mcu_ttl" edge="1" parent="1" source="mcu_core" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7E22CE;strokeWidth=1.8;endArrow=classic;startArrow=classic;fontSize=10;fontFamily=Microsoft YaHei;" target="iso_ic" value="USART3 / UART4">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="850" y="765"/>
+                            <mxPoint x="850" y="857"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#94A3B8;strokeWidth=1;fontSize=11;fontColor=#334155;fontFamily=Microsoft YaHei;" value="&lt;b&gt;图例与结构说明：&lt;/b&gt;  ■ 蓝框 = 共用核心    ■ 橙红框 = 统一电源(3.3V)    ■ 绿框 = 网关专属(量产DNP)    ■ 紫框 = 节点专属(量产DNP)    ┆ 红虚线 = 隔离带(≥2.5mm)    |    &lt;b&gt;PCB：&lt;/b&gt;4层长方形裸板(约 85×70mm) · A侧(左上SMA+2P电源+RJ45+USB-C) · B侧 18P(8P+4P+6P) 3.81mm插拔端子" vertex="1">
+                    <mxGeometry height="40" width="1560" x="30" y="938" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
