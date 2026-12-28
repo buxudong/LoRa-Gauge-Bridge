@@ -19,7 +19,7 @@
                 <mxCell id="pmos_rpp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;双 AO3401A 独立栅极&lt;/b&gt;&lt;br&gt;Q1纯防反接 + Q2过压关断&lt;br&gt;8.2/9.1V钳位 · 消除振荡" vertex="1">
                     <mxGeometry height="68" width="160" x="460" y="108" as="geometry"/>
                 </mxCell>
-                <mxCell id="ovp_ic" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;分立精密 OVP 检测&lt;/b&gt;&lt;br&gt;ATL431B(0.5%) + MMBT5401&lt;br&gt;5.31~5.45V 迟滞切断" vertex="1">
+                <mxCell id="ovp_ic" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;分立精密 OVP 检测&lt;/b&gt;&lt;br&gt;ATL431B(0.5%) + MMBT5401&lt;br&gt;~5.41V切断 / 5.35V恢复(10MΩ)" vertex="1">
                     <mxGeometry height="68" width="175" x="655" y="108" as="geometry"/>
                 </mxCell>
                 <mxCell id="or_ext" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;理想二极管防倒灌&lt;/b&gt;&lt;br&gt;LM66100&lt;br&gt;压降~40mV · 150nA" vertex="1">
@@ -189,7 +189,7 @@
                 <mxCell id="do_term" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路隔离 DO 端子&lt;/b&gt;&lt;br&gt;无极性干触点输出&lt;br&gt;(后期控阀备用)" vertex="1">
                     <mxGeometry height="74" width="205" x="1365" y="640" as="geometry"/>
                 </mxCell>
-                <mxCell id="iso_pwr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=10.5;fontFamily=Microsoft YaHei;" value="&lt;b&gt;受控稳压隔离电源 (PC7+2N7002+AO3401A)&lt;/b&gt;&lt;br&gt;B0305XT-1WR3 + 3.3V LDO · 同步断 VDD1 (休眠0µA)" vertex="1">
+                <mxCell id="iso_pwr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=10.5;fontFamily=Microsoft YaHei;" value="&lt;b&gt;受控稳压隔离电源 (PC7+2N7002+AO3401A)&lt;/b&gt;&lt;br&gt;B0305XT-1WR3 + ME6209A33PG · 同步断 VDD1" vertex="1">
                     <mxGeometry height="58" width="320" x="905" y="738" as="geometry"/>
                 </mxCell>
                 <mxCell id="iso_ic" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=1.8;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;4通道 (2+2) 默认高数字隔离器&lt;/b&gt;&lt;br&gt;CA-IS3742HW / HN (SOIC-16, Fail-safe High)&lt;br&gt;USART3 (PB10/11) + UART4 (PC10/11)" vertex="1">
