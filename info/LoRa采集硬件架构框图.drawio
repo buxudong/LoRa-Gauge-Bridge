@@ -16,16 +16,16 @@
                 <mxCell id="pptc_tvs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;PPTC + TVS 浪涌&lt;/b&gt;&lt;br&gt;1A/30V 自恢复保险丝&lt;br&gt;SMBJ15CA 双向 (±24.4V)" vertex="1">
                     <mxGeometry height="68" width="160" x="265" y="108" as="geometry"/>
                 </mxCell>
-                <mxCell id="pmos_rpp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;双背靠背 -30V 低阈值 PMOS&lt;/b&gt;&lt;br&gt;AO3401A / DMG3415U (-2.5V导通)&lt;br&gt;防反接 + 过压关断 + 8.2/9.1V钳位" vertex="1">
+                <mxCell id="pmos_rpp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;双 AO3401A 独立栅极&lt;/b&gt;&lt;br&gt;Q1纯防反接 + Q2过压关断&lt;br&gt;8.2/9.1V钳位 · 消除振荡" vertex="1">
                     <mxGeometry height="68" width="160" x="460" y="108" as="geometry"/>
                 </mxCell>
-                <mxCell id="ovp_ic" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;分立精密 OVP 检测&lt;/b&gt;&lt;br&gt;ATL431 + MMBT5401(150V)&lt;br&gt;2.5~5.25V通 · &amp;gt;5.37V切断" vertex="1">
+                <mxCell id="ovp_ic" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;分立精密 OVP 检测&lt;/b&gt;&lt;br&gt;ATL431B(0.5%) + MMBT5401&lt;br&gt;5.31~5.45V 迟滞切断" vertex="1">
                     <mxGeometry height="68" width="175" x="655" y="108" as="geometry"/>
                 </mxCell>
                 <mxCell id="or_ext" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;理想二极管防倒灌&lt;/b&gt;&lt;br&gt;LM66100&lt;br&gt;压降~40mV · 150nA" vertex="1">
                     <mxGeometry height="68" width="150" x="865" y="108" as="geometry"/>
                 </mxCell>
-                <mxCell id="usb_vbus" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;USB Type-C VBUS (5V)&lt;/b&gt;&lt;br&gt;USBLC6-2SC6 ESD + 直接供电" vertex="1">
+                <mxCell id="usb_vbus" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;USB Type-C VBUS (仅接电脑5V)&lt;/b&gt;&lt;br&gt;USBLC6-2SC6 ESD + 临时供电" vertex="1">
                     <mxGeometry height="58" width="175" x="655" y="200" as="geometry"/>
                 </mxCell>
                 <mxCell id="or_usb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;PPTC + SMBJ5.0A + 防倒灌&lt;/b&gt;&lt;br&gt;500mA + 浪涌钳位 + LM66100" vertex="1">
@@ -70,7 +70,7 @@
                 <mxCell id="zone_common" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F9FF;strokeColor=#0284C7;strokeWidth=1.8;dashed=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#0369A1;fontFamily=Microsoft YaHei;" value="共用射频、配置与调试区（网关 &amp; 节点均贴装）" vertex="1">
                     <mxGeometry height="390" width="420" x="30" y="305" as="geometry"/>
                 </mxCell>
-                <mxCell id="e22_mod" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;LoRa 模组 E22-400T22S&lt;/b&gt;&lt;br&gt;3.3V 供电 · 22dBm · 邮票孔&lt;br&gt;USART2 (PA2/PA3)&lt;br&gt;M0/M1 (PB8/PB9)&lt;br&gt;RESET(PC4) · AUX(PC5 EXTI)" vertex="1">
+                <mxCell id="e22_mod" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;LoRa 模组 E22-400T22S&lt;/b&gt;&lt;br&gt;3.3V 供电 · 22dBm (最大121mA)&lt;br&gt;USART2 (PA2/PA3)&lt;br&gt;M0/M1 (PB8/PB9 47kΩ上拉)&lt;br&gt;RESET(PC4) · AUX(PC5 EXTI)" vertex="1">
                     <mxGeometry height="108" width="215" x="215" y="345" as="geometry"/>
                 </mxCell>
                 <mxCell id="sma_ant" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;外置 SMA-K 天线&lt;/b&gt;&lt;br&gt;IPEX 转 SMA-K 馈线&lt;br&gt;短棒 / 吸盘天线通用&lt;br&gt;(Pin12 ANT 悬空)" vertex="1">
@@ -153,22 +153,22 @@
                 <mxCell id="zone_node" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#7E22CE;strokeWidth=1.8;dashed=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#6B21A8;fontFamily=Microsoft YaHei;" value="节点专属采控与隔离通信区（量产网关 BOM 空贴 DNP）" vertex="1">
                     <mxGeometry height="615" width="710" x="880" y="305" as="geometry"/>
                 </mxCell>
-                <mxCell id="sen_sw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;对外传感器限流开关&lt;/b&gt;&lt;br&gt;SY6280 / RT9742 · 限流 150~200mA&lt;br&gt;PC6 使能 (休眠彻底关断)" vertex="1">
+                <mxCell id="sen_sw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;对外传感器精密限流开关&lt;/b&gt;&lt;br&gt;TPS2553DBVR (169kΩ → 137~186mA)&lt;br&gt;PC6 使能 (休眠&amp;lt;1µA / 热关断自恢复)" vertex="1">
                     <mxGeometry height="68" width="265" x="905" y="342" as="geometry"/>
                 </mxCell>
                 <mxCell id="sen_term" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;传感器供电端子&lt;/b&gt;&lt;br&gt;3.3V / 最大 100mA + TVS" vertex="1">
                     <mxGeometry height="68" width="205" x="1365" y="342" as="geometry"/>
                 </mxCell>
-                <mxCell id="ai_amp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;TLV9042 RRIO + 0.6×分压&lt;/b&gt;&lt;br&gt;真轨到轨输入/输出 (10µA/ch)&lt;br&gt;100k/150k (0.1%) + BAT54S&lt;br&gt;→ MCU PC0 / PC1 (12-bit ADC)" vertex="1">
+                <mxCell id="ai_amp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;50Hz 二阶RC + TLV9042&lt;/b&gt;&lt;br&gt;100k/150k+22nF → 33k+22nF (BAV99)&lt;br&gt;真RRIO跟随 + 100Ω/10nF 电荷桶&lt;br&gt;→ MCU PC0 / PC1 (建立~21ms)" vertex="1">
                     <mxGeometry height="92" width="230" x="905" y="430" as="geometry"/>
                 </mxCell>
                 <mxCell id="ai_shunt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E9D5FF;strokeColor=#7E22CE;strokeWidth=1.5;fontSize=10.5;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2P 跳线帽 + 200Ω&lt;/b&gt;&lt;br&gt;拔帽: 0~5V → 0~3.0V&lt;br&gt;插帽: 4~20mA → 0.48~2.4V&lt;br&gt;(超量程支持至 26mA)" vertex="1">
                     <mxGeometry height="92" width="180" x="1160" y="430" as="geometry"/>
                 </mxCell>
-                <mxCell id="ai_term" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.5;fontSize=10.5;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路 AI 端子 + 24V防护&lt;/b&gt;&lt;br&gt;磁珠 + 50mA PPTC + 51Ω(2010/2512)&lt;br&gt;+ 6.2V 稳压管 (1SMA5920B)&lt;br&gt;误接 24V 触发 ~292mA 跳断" vertex="1">
+                <mxCell id="ai_term" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.5;fontSize=10.5;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路 AI 端子 + 前端防护&lt;/b&gt;&lt;br&gt;磁珠 + 50mA PPTC + 51Ω(2512抗脉冲)&lt;br&gt;+ 6.2V 稳压管 (1SMA5920B)&lt;br&gt;(24V 误接耐受首板限能实测)" vertex="1">
                     <mxGeometry height="92" width="205" x="1365" y="430" as="geometry"/>
                 </mxCell>
-                <mxCell id="di_circuit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路 DI 干接点调理 (PB12 / PB13)&lt;/b&gt;&lt;br&gt;PA8 独立受控 10kΩ 上拉 (休眠0µA) + RC + SMBJ3.3A" vertex="1">
+                <mxCell id="di_circuit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路 DI 干接点调理 (PB12 / PB13)&lt;/b&gt;&lt;br&gt;PA8 受控 10kΩ 上拉 (等5~6ms读取) + RC + SMBJ3.3A" vertex="1">
                     <mxGeometry height="58" width="320" x="905" y="542" as="geometry"/>
                 </mxCell>
                 <mxCell id="di_term" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路 DI 干接点端子&lt;/b&gt;&lt;br&gt;非隔离共地输入" vertex="1">
@@ -183,16 +183,16 @@
                 <mxCell id="iso_label" parent="1" style="text;html=1;strokeColor=none;fillColor=#FEF2F2;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontColor=#DC2626;fontSize=10;fontStyle=1;fontFamily=Microsoft YaHei;" value="电气隔离带 ≥ 2.5mm" vertex="1">
                     <mxGeometry height="20" width="124" x="1248" y="610" as="geometry"/>
                 </mxCell>
-                <mxCell id="do_iso" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路 PhotoMOS 光耦继电器 (按需 DNP)&lt;/b&gt;&lt;br&gt;TLP241A (SOP-4, 40V / 2A)&lt;br&gt;PB14 / PB15 经 330Ω 直驱 (~6mA)" vertex="1">
+                <mxCell id="do_iso" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路 PhotoMOS 光继电器 (按需 DNP)&lt;/b&gt;&lt;br&gt;GAQY212GSX (C19271988, 60V / 1A连续)&lt;br&gt;PB14 / PB15 经 330Ω 驱动 (~6.2mA)" vertex="1">
                     <mxGeometry height="74" width="320" x="905" y="640" as="geometry"/>
                 </mxCell>
                 <mxCell id="do_term" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路隔离 DO 端子&lt;/b&gt;&lt;br&gt;无极性干触点输出&lt;br&gt;(后期控阀备用)" vertex="1">
                     <mxGeometry height="74" width="205" x="1365" y="640" as="geometry"/>
                 </mxCell>
-                <mxCell id="iso_pwr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=10.5;fontFamily=Microsoft YaHei;" value="&lt;b&gt;受控隔离电源 (PC7 控 PMOS)&lt;/b&gt;&lt;br&gt;同步切断 B0303XT + 隔离器原边 VDD1 (休眠0µA)" vertex="1">
+                <mxCell id="iso_pwr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#EA580C;strokeWidth=1.5;fontSize=10.5;fontFamily=Microsoft YaHei;" value="&lt;b&gt;受控稳压隔离电源 (PC7+2N7002+AO3401A)&lt;/b&gt;&lt;br&gt;B0305XT-1WR3 + 3.3V LDO · 同步断 VDD1 (休眠0µA)" vertex="1">
                     <mxGeometry height="58" width="320" x="905" y="738" as="geometry"/>
                 </mxCell>
-                <mxCell id="iso_ic" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=1.8;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;4通道 (2+2) 数字隔离器&lt;/b&gt;&lt;br&gt;CA-IS3742LW / NSi8242D1 (SOIC-16)&lt;br&gt;USART3 (PB10/11) + UART4 (PC10/11)" vertex="1">
+                <mxCell id="iso_ic" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=1.8;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;4通道 (2+2) 默认高数字隔离器&lt;/b&gt;&lt;br&gt;CA-IS3742HW / HN (SOIC-16, Fail-safe High)&lt;br&gt;USART3 (PB10/11) + UART4 (PC10/11)" vertex="1">
                     <mxGeometry height="78" width="320" x="905" y="818" as="geometry"/>
                 </mxCell>
                 <mxCell id="ttl_term" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;2路 3.3V 隔离 TTL 端子 (6P)&lt;/b&gt;&lt;br&gt;V_ISO, TX1, RX1, TX2, RX2, G_ISO&lt;br&gt;V_ISO 经 150mA PPTC 引出&lt;br&gt;兼容外置 3.3V TTL-232/485" vertex="1">
