@@ -1,0 +1,11 @@
+# EasyEDA Pro / JLCEDA temporary & cache files
+*.bak
+*.tmp
+*.lck
+*.log
+backup/
+*_backup/
+*.epro2
+autosave/
+cache/
+reports/

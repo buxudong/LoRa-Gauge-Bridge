@@ -1,0 +1,141 @@
+{
+  "name": "lora_gauge_bridge",
+  "owner_uuid": "6b45edc7b378490a8c3d829b8d69a93c",
+  "creator_uuid": "6b45edc7b378490a8c3d829b8d69a93c",
+  "created_at": "2026-12-28 14:36:44",
+  "updated_at": "2026-12-28 14:36:44",
+  "modifier_uuid": "6b45edc7b378490a8c3d829b8d69a93c",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "3c359558ae82cd48",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "6b8a17d4955c9c30": {
+        "uuid": "6b8a17d4955c9c30",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "9ad10058bbf48c0a": {
+        "uuid": "9ad10058bbf48c0a",
+        "name": "Schematic1",
+        "board": "6b8a17d4955c9c30",
+        "source": "",
+        "version": "1798532293429",
+        "updateTime": 1798532293429
+      }
+    },
+    "sheets": {
+      "5c4bd6dca6553e27": {
+        "uuid": "5c4bd6dca6553e27",
+        "title": "01_Power",
+        "schematic_uuid": "9ad10058bbf48c0a",
+        "zIndex": 7,
+        "source": "",
+        "version": "1798532293429",
+        "updateTime": 1798532293429
+      },
+      "bc432166fc241a41": {
+        "uuid": "bc432166fc241a41",
+        "title": "02_MCU_Core",
+        "schematic_uuid": "9ad10058bbf48c0a",
+        "zIndex": 8,
+        "source": "",
+        "version": "1798531520121",
+        "updateTime": 1798531520121
+      },
+      "dc512d218a58dbed": {
+        "uuid": "dc512d218a58dbed",
+        "title": "03_RF_E22",
+        "schematic_uuid": "9ad10058bbf48c0a",
+        "zIndex": 9,
+        "source": "",
+        "version": "1798531520894",
+        "updateTime": 1798531520894
+      },
+      "9a9de1d7ef692b9e": {
+        "uuid": "9a9de1d7ef692b9e",
+        "title": "04_Ethernet_W5500",
+        "schematic_uuid": "9ad10058bbf48c0a",
+        "zIndex": 10,
+        "source": "",
+        "version": "1798531682262",
+        "updateTime": 1798531682262
+      },
+      "edc44b114451a560": {
+        "uuid": "edc44b114451a560",
+        "title": "05_Node_IO_ISO",
+        "schematic_uuid": "9ad10058bbf48c0a",
+        "zIndex": 11,
+        "source": "",
+        "version": "1798531522495",
+        "updateTime": 1798531522495
+      },
+      "3d4801a9fdf01413": {
+        "uuid": "3d4801a9fdf01413",
+        "title": "06_USB_Config",
+        "schematic_uuid": "9ad10058bbf48c0a",
+        "zIndex": 12,
+        "source": "",
+        "version": "1798531523577",
+        "updateTime": 1798531523577
+      }
+    },
+    "pcbs": {
+      "25f3a2ce1c24e3b1": {
+        "uuid": "25f3a2ce1c24e3b1",
+        "title": "PCB1",
+        "board": "6b8a17d4955c9c30",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798439807706",
+        "updateTime": 1798439807706
+      }
+    },
+    "panels": {
+      "24722f3b6d367b62": {
+        "uuid": "24722f3b6d367b62",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "6b45edc7b378490a8c3d829b8d69a93c"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "3c359558ae82cd48",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}
