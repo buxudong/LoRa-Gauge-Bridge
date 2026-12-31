@@ -76,7 +76,7 @@
                 <mxCell id="sma_ant" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;自带 SMA-K 天线座&lt;/b&gt;&lt;br&gt;模块直出伸出 B 侧板边&lt;br&gt;短棒 / 吸盘天线通用&lt;br&gt;(免 IPEX 馈线)" vertex="1">
                     <mxGeometry height="84" width="130" x="50" y="357" as="geometry"/>
                 </mxCell>
-                <mxCell id="usb_cfg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;USB Type-C + CH340N&lt;/b&gt;&lt;br&gt;仅 USB VBUS→独立LDO供电 (拔USB=0µA)&lt;br&gt;USART1 + SN74LVC1T45×2 (Ioff隔离)" vertex="1">
+                <mxCell id="usb_cfg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;USB Type-C + HT42B534-2 (免驱CDC)&lt;/b&gt;&lt;br&gt;仅 VBUS(5V)供电 · 内置V33O供VDDIO (拔USB=0µA)&lt;br&gt;USART1 + SN74LVC1T45×2 (Ioff隔离)" vertex="1">
                     <mxGeometry height="72" width="190" x="240" y="480" as="geometry"/>
                 </mxCell>
                 <mxCell id="swd_port" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=11;fontFamily=Microsoft YaHei;" value="&lt;b&gt;SWD 下载口 (5P)&lt;/b&gt;&lt;br&gt;ST-LINK 有线烧录&lt;br&gt;PA13 / PA14 / NRST" vertex="1">
